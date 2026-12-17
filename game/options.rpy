@@ -207,3 +207,5 @@ init python:
 ## by a slash.
 
 # define build.itch_project = "renpytom/test-project"
+
+define config.main_menu_music = "audio/menu_song.mp3"
