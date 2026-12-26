@@ -10,6 +10,49 @@ define n = Character(
 init python:
     achievement.register("finished_game")
 
+transform achievement_slide:
+    on show:
+        alpha 0.0 yoffset -40
+        easeout 0.6 alpha 1.0 yoffset 0
+    on hide:
+        easein 0.6 alpha 0.0 yoffset -40
+
+screen achievement_popup(title):
+    zorder 200
+
+    frame:
+        at achievement_slide
+        xalign 0.5
+        ypos 60
+        background Solid("#FFD800")
+        padding (4, 4)
+
+        frame:
+            background Solid("#14213D")
+            padding (40, 22)
+
+            hbox:
+                spacing 25
+
+                text "★":
+                    font "DejaVuSans.ttf"
+                    size 64
+                    color "#FFD800"
+                    yalign 0.5
+
+                vbox:
+                    spacing 4
+                    yalign 0.5
+
+                    text "ACHIEVEMENT UNLOCKED":
+                        size 20
+                        color "#FFD800"
+                    text title:
+                        size 34
+                        color "#FFFFFF"
+
+    timer 4.0 action Hide("achievement_popup")
+
 label start:
 
     stop music fadeout 5.0
@@ -104,9 +147,8 @@ label start:
 
     pause 1.0
 
-    if not achievement.has("finished_game"):
-        $ achievement.grant("finished_game")
-        $ renpy.notify("You finished the game!")
-        pause 3.5
+    $ achievement.grant("finished_game")
+    show screen achievement_popup("You finished the game!")
+    $ renpy.pause(4.8, hard=True)
 
     return
